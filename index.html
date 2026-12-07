@@ -1111,8 +1111,8 @@
   <script>
   (function() {
     'use strict';
-    const STORAGE_KEY = 'award_checkin_portfolio_demo_v1';
-    const CHANNEL_NAME = 'award_checkin_portfolio_demo_sync_v1';
+    const STORAGE_KEY = 'award_checkin_portfolio_demo_v2';
+    const CHANNEL_NAME = 'award_checkin_portfolio_demo_sync_v2';
 
     function pad2(n) { return String(n).padStart(2, '0'); }
     function nowTimeStr() {
@@ -1137,12 +1137,12 @@
         '希望青年行動團'
       ];
       const names = [
-        '林家豪','陳怡君','張志明','王雅婷','李宗憲','吳佩珊','劉建宏','蔡淑芬',
-        '楊明哲','許雅雯','鄭宇軒','謝佳穎','郭冠廷','洪郁婷','曾柏翰','邱欣怡',
-        '廖彥廷','賴怡安','徐文傑','周思穎','葉承翰','蘇婉婷','莊凱翔','呂佩君',
-        '江柏宇','何雅筑','蕭俊宏','羅心怡','高志遠','潘品妍','簡宏達','朱怡萱',
-        '鍾承恩','彭佳玲','游宗翰','詹佩蓉','胡明軒','余欣樺','施家維','翁雅琳',
-        '梁宇翔','柯靜宜','范俊傑','宋佳樺','方柏叡','石美玲','鄧文彬','程惠雯'
+        '林○豪','陳○君','張○明','王○婷','李○憲','吳○珊','劉○宏','蔡○芬',
+        '楊○哲','許○雯','鄭○軒','謝○穎','郭○廷','洪○婷','曾○翰','邱○怡',
+        '廖○廷','賴○安','徐○傑','周○穎','葉○翰','蘇○婷','莊○翔','呂○君',
+        '江○宇','何○筑','蕭○宏','羅○怡','高○遠','潘○妍','簡○達','朱○萱',
+        '鍾○恩','彭○玲','游○翰','詹○蓉','胡○軒','余○樺','施○維','翁○琳',
+        '梁○翔','柯○宜','范○傑','宋○樺','方○叡','石○玲','鄧○彬','程○雯'
       ];
       const personalAwards = ['新人獎', '恩慈獎', '精神獎', '服務獎'];
       const busRoutes = ['宜蘭專車', '中壢專車', '新竹專車'];
@@ -1263,11 +1263,11 @@
       ];
 
       const auditLogs = [
-        { id: 105, createdAt: '2026-12-04 10:56:41', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '候獎集合覆核', action: 'queue_confirm', volunteerId: 34, volunteerName: '彭佳玲', beforeJson: '{"isQueued":false}', afterJson: '{"isQueued":true,"queueTime":"10:56:41"}', ipAddress: '10.0.1.24' },
-        { id: 104, createdAt: '2026-12-04 10:54:12', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '各桌帶位引導', action: 'guide_start', volunteerId: 35, volunteerName: '游宗翰', beforeJson: '{"isGuided":false}', afterJson: '{"isGuided":true,"guideTime":"10:54:12"}', ipAddress: '10.0.1.18' },
-        { id: 103, createdAt: '2026-12-04 10:21:08', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '現場報到台', action: 'onsite_checkin', volunteerId: 40, volunteerName: '翁雅琳', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"onsite","wc":"是"}', ipAddress: '10.0.1.11' },
-        { id: 102, createdAt: '2026-12-04 09:28:13', actorUsername: 'bus_leader', actorName: '接駁車領隊組', station: '遊覽車報到', action: 'bus_checkin', volunteerId: 13, volunteerName: '郭冠廷', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"bus","busRoute":"中壢專車"}', ipAddress: '10.0.2.8' },
-        { id: 101, createdAt: '2026-12-04 09:12:01', actorUsername: 'bus_leader', actorName: '接駁車領隊組', station: '遊覽車報到', action: 'batch_bus_checkin', volunteerId: 1, volunteerName: '林家豪', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"bus","busRoute":"宜蘭專車 (10人一鍵報到)"}', ipAddress: '10.0.2.5' },
+        { id: 105, createdAt: '2026-12-04 10:56:41', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '候獎集合覆核', action: 'queue_confirm', volunteerId: 34, volunteerName: '彭○玲', beforeJson: '{"isQueued":false}', afterJson: '{"isQueued":true,"queueTime":"10:56:41"}', ipAddress: '10.0.1.24' },
+        { id: 104, createdAt: '2026-12-04 10:54:12', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '各桌帶位引導', action: 'guide_start', volunteerId: 35, volunteerName: '游○翰', beforeJson: '{"isGuided":false}', afterJson: '{"isGuided":true,"guideTime":"10:54:12"}', ipAddress: '10.0.1.18' },
+        { id: 103, createdAt: '2026-12-04 10:21:08', actorUsername: 'staff1', actorName: '現場報到與帶位組', station: '現場報到台', action: 'onsite_checkin', volunteerId: 40, volunteerName: '翁○琳', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"onsite","wc":"是"}', ipAddress: '10.0.1.11' },
+        { id: 102, createdAt: '2026-12-04 09:28:13', actorUsername: 'bus_leader', actorName: '接駁車領隊組', station: '遊覽車報到', action: 'bus_checkin', volunteerId: 13, volunteerName: '郭○廷', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"bus","busRoute":"中壢專車"}', ipAddress: '10.0.2.8' },
+        { id: 101, createdAt: '2026-12-04 09:12:01', actorUsername: 'bus_leader', actorName: '接駁車領隊組', station: '遊覽車報到', action: 'batch_bus_checkin', volunteerId: 1, volunteerName: '林○豪', beforeJson: '{"checkedIn":false}', afterJson: '{"checkedIn":true,"checkinSource":"bus","busRoute":"宜蘭專車 (10人一鍵報到)"}', ipAddress: '10.0.2.5' },
         { id: 100, createdAt: '2026-12-03 16:30:00', actorUsername: 'admin', actorName: '活動總控管理員', station: '管理員後台', action: 'import_roster', volunteerId: null, volunteerName: '', beforeJson: '', afterJson: '{"totalRows":48,"mode":"replace"}', ipAddress: '10.0.0.1' }
       ];
 
@@ -1514,10 +1514,10 @@
 
     const SAMPLE_CSV_TEXT = [
       '編號,隸屬部門,志工編號,姓名,獎項名稱,用餐葷素,是否為輪椅者,交通方式,上台順序,福氣家庭獎順序,團體獎順序,耆福獎順序,年度典範獎順序,桌次,備註',
-      '1,北區志工服務隊,202601,林家豪,新人獎、團體獎,葷食,否,宜蘭專車,1,,5,,,第 1 桌,',
-      '2,陽光社區關懷中心,202602,陳怡君,恩慈獎、福氣家庭獎,葷食,否,宜蘭專車,1,1,,,,第 1 桌,',
-      '3,暖心長照服務組,202603,張志明,精神獎、福氣家庭獎,素食,是,自行前往,2,1,,,,第 2 桌,需走無障礙坡道',
-      '4,晨星親子陪伴團,202604,王雅婷,服務獎、年度典範獎,葷食,否,中壢專車,2,,,,11,第 2 桌,'
+      '1,北區志工服務隊,202601,林○豪,新人獎、團體獎,葷食,否,宜蘭專車,1,,5,,,第 1 桌,',
+      '2,陽光社區關懷中心,202602,陳○君,恩慈獎、福氣家庭獎,葷食,否,宜蘭專車,1,1,,,,第 1 桌,',
+      '3,暖心長照服務組,202603,張○明,精神獎、福氣家庭獎,素食,是,自行前往,2,1,,,,第 2 桌,需走無障礙坡道',
+      '4,晨星親子陪伴團,202604,王○婷,服務獎、年度典範獎,葷食,否,中壢專車,2,,,,11,第 2 桌,'
     ].join('\n');
 
     // =========================================================================
