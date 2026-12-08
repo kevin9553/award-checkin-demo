@@ -632,7 +632,7 @@
             <option value="團體獎">團體獎</option>
             <option value="耆福獎">耆福獎</option>
             <option value="福氣家庭獎">福氣家庭獎</option>
-            <option value="年度典範獎">年度典範獎</option>
+            <option value="十大志工獎">十大志工獎</option>
           </select>
           <select id="guideStatusFilter" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
             <option value="all">全部名單 (含未報到灰字)</option>
@@ -766,7 +766,7 @@
               <option value="團體獎">團體獎</option>
               <option value="耆福獎">耆福獎</option>
               <option value="福氣家庭獎">福氣家庭獎</option>
-              <option value="年度典範獎">年度典範獎</option>
+              <option value="十大志工獎">十大志工獎</option>
             </select>
           </div>
           <div>
@@ -1015,7 +1015,7 @@
                     <th class="py-2 px-2.5 text-center">福氣家庭序</th>
                     <th class="py-2 px-2.5 text-center">團體獎序</th>
                     <th class="py-2 px-2.5 text-center">耆福獎序</th>
-                    <th class="py-2 px-2.5 text-center">典範獎序</th>
+                    <th class="py-2 px-2.5 text-center">十大志工序</th>
                     <th class="py-2 px-2.5">桌次</th>
                     <th class="py-2 px-2.5">備註</th>
                   </tr>
@@ -1111,8 +1111,8 @@
   <script>
   (function() {
     'use strict';
-    const STORAGE_KEY = 'award_checkin_portfolio_demo_v2';
-    const CHANNEL_NAME = 'award_checkin_portfolio_demo_sync_v2';
+    const STORAGE_KEY = 'award_checkin_portfolio_demo_v3';
+    const CHANNEL_NAME = 'award_checkin_portfolio_demo_sync_v3';
 
     function pad2(n) { return String(n).padStart(2, '0'); }
     function nowTimeStr() {
@@ -1167,7 +1167,7 @@
         if (familyIds.has(id)) { awardList.push('福氣家庭獎'); familyOrder = Math.ceil(fOrd++ / 2); }
         if (groupIds.has(id))  { awardList.push('團體獎');     groupOrder = Math.ceil(gOrd++ / 3) + 4; }
         if (elderIds.has(id))  { awardList.push('耆福獎');     elderOrder = 10; eOrd++; }
-        if (edenIds.has(id))   { awardList.push('年度典範獎'); edenOrder = 11; dOrd++; }
+        if (edenIds.has(id))   { awardList.push('十大志工獎'); edenOrder = 11; dOrd++; }
 
         const diet = (id % 7 === 0) ? '素食' : '葷食';
         const wc = (id === 6 || id === 22 || id === 40) ? '是' : '否';
@@ -1391,7 +1391,7 @@
       familyOrder: ['福氣家庭獎順序', '福氣家庭獎上台序', 'family_order'],
       groupOrder: ['團體獎順序', '團體獎上台序', 'group_order'],
       elderOrder: ['耆福獎順序', '耆福獎上台序', 'elder_order'],
-      edenOrder: ['年度典範獎順序', '典範獎順序', 'eden_order'],
+      edenOrder: ['十大志工獎順序', '十大志工序', 'eden_order'],
       dept: ['隸屬部門', '部門', '服務單位', '單位', 'dept'],
       name: ['姓名', '志工姓名', '受獎人', 'name'],
       award: ['獎項名稱', '榮獲獎項', '獎項', 'award'],
@@ -1466,11 +1466,11 @@
     function buildCsvExportString() {
       const headers = [
         '編號','隸屬部門','志工編號','姓名','獎項名稱','用餐葷素','是否為輪椅者',
-        '交通方式','上台順序','福氣家庭獎順序','團體獎順序','耆福獎順序','年度典範獎順序','桌次','備註',
+        '交通方式','上台順序','福氣家庭獎順序','團體獎順序','耆福獎順序','十大志工獎順序','桌次','備註',
         '報到狀態','報到來源','報到時間','上半場桌邊帶位','上半場帶位時間',
         '上半場候獎覆核','上半場覆核時間','下半場特殊獎項帶位與覆核','最後更新時間','最後操作人員'
       ];
-      const roundLabels = { family: '福氣家庭獎', group: '團體獎', elder: '耆福獎', eden: '年度典範獎' };
+      const roundLabels = { family: '福氣家庭獎', group: '團體獎', elder: '耆福獎', eden: '十大志工獎' };
       const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
       const rows = state.volunteers.map(v => {
         const rsParts = [];
@@ -1513,11 +1513,11 @@
     };
 
     const SAMPLE_CSV_TEXT = [
-      '編號,隸屬部門,志工編號,姓名,獎項名稱,用餐葷素,是否為輪椅者,交通方式,上台順序,福氣家庭獎順序,團體獎順序,耆福獎順序,年度典範獎順序,桌次,備註',
+      '編號,隸屬部門,志工編號,姓名,獎項名稱,用餐葷素,是否為輪椅者,交通方式,上台順序,福氣家庭獎順序,團體獎順序,耆福獎順序,十大志工獎順序,桌次,備註',
       '1,北區志工服務隊,202601,林○豪,新人獎、團體獎,葷食,否,宜蘭專車,1,,5,,,第 1 桌,',
       '2,陽光社區關懷中心,202602,陳○君,恩慈獎、福氣家庭獎,葷食,否,宜蘭專車,1,1,,,,第 1 桌,',
       '3,暖心長照服務組,202603,張○明,精神獎、福氣家庭獎,素食,是,自行前往,2,1,,,,第 2 桌,需走無障礙坡道',
-      '4,晨星親子陪伴團,202604,王○婷,服務獎、年度典範獎,葷食,否,中壢專車,2,,,,11,第 2 桌,'
+      '4,晨星親子陪伴團,202604,王○婷,服務獎、十大志工獎,葷食,否,中壢專車,2,,,,11,第 2 桌,'
     ].join('\n');
 
     // =========================================================================
@@ -1609,7 +1609,7 @@
               if (k === 'family') return aw.includes('福氣家庭獎');
               if (k === 'group') return aw.includes('團體獎');
               if (k === 'elder') return aw.includes('耆福獎');
-              if (k === 'eden') return aw.includes('年度典範獎');
+              if (k === 'eden') return aw.includes('十大志工獎');
               return false;
             })
           : (['family', 'group', 'elder', 'eden'].includes(changes.roundKey) ? [changes.roundKey] : []);
@@ -1974,14 +1974,14 @@
       { key: 'family', label: '👨‍👩‍👧‍👦 下半場：福氣家庭獎', shortLabel: '福氣家庭獎', matchText: '福氣家庭獎', badgeClass: 'bg-rose-600 text-white border-rose-600' },
       { key: 'group', label: '🤝 下半場：團體獎', shortLabel: '團體獎', matchText: '團體獎', badgeClass: 'bg-emerald-600 text-white border-emerald-600' },
       { key: 'elder', label: '🎖️ 下半場：耆福獎', shortLabel: '耆福獎', matchText: '耆福獎', badgeClass: 'bg-purple-600 text-white border-purple-600' },
-      { key: 'eden', label: '👑 下半場：年度典範獎', shortLabel: '年度典範獎', matchText: '年度典範獎', badgeClass: 'bg-sky-600 text-white border-sky-600' }
+      { key: 'eden', label: '👑 下半場：十大志工獎', shortLabel: '十大志工獎', matchText: '十大志工獎', badgeClass: 'bg-sky-600 text-white border-sky-600' }
     ];
 
     const SPECIAL_AWARD_DEFS = [
       { key: 'family', label: '福氣家庭獎', short: '福氣家庭', matchText: '福氣家庭獎' },
       { key: 'group', label: '團體獎', short: '團體獎', matchText: '團體獎' },
       { key: 'elder', label: '耆福獎', short: '耆福獎', matchText: '耆福獎' },
-      { key: 'eden', label: '年度典範獎', short: '年度典範', matchText: '年度典範獎' }
+      { key: 'eden', label: '十大志工獎', short: '十大志工', matchText: '十大志工獎' }
     ];
 
     // Filters
@@ -2284,7 +2284,7 @@
 
       const selAward = document.getElementById('filterAward');
       if (selAward.options.length <= 1) {
-        ['服務獎', '恩慈獎', '精神獎', '新人獎', '團體獎', '耆福獎', '福氣家庭獎', '年度典範獎'].forEach(a => {
+        ['服務獎', '恩慈獎', '精神獎', '新人獎', '團體獎', '耆福獎', '福氣家庭獎', '十大志工獎'].forEach(a => {
           const opt = document.createElement('option');
           opt.value = a; opt.textContent = a;
           selAward.appendChild(opt);
@@ -2313,7 +2313,7 @@
       if (roundKey === 'family') return { field: 'familyOrder', label: '福氣家庭獎順序', hint: '下半場序號（如：10~17）' };
       if (roundKey === 'group') return { field: 'groupOrder', label: '團體獎順序', hint: '下半場序號（如：1~9）' };
       if (roundKey === 'elder') return { field: 'elderOrder', label: '耆福獎順序', hint: '下半場序號（如：18）' };
-      if (roundKey === 'eden') return { field: 'edenOrder', label: '年度典範獎順序', hint: '下半場序號（如：19）' };
+      if (roundKey === 'eden') return { field: 'edenOrder', label: '十大志工獎順序', hint: '下半場序號（如：19）' };
       return { field: 'stageOrder', label: '上半場上台順序', hint: '上半場序號（如：1~56）' };
     }
 
@@ -3313,7 +3313,7 @@
           transport: '交通方式', busRoute: '交通方式/搭乘路線',
           stageOrder: '上台順序', familyOrder: '福氣家庭獎順序',
           groupOrder: '團體獎順序', elderOrder: '耆福獎順序',
-          edenOrder: '年度典範獎順序', table: '桌次', note: '備註', exp: '原出席意願'
+          edenOrder: '十大志工獎順序', table: '桌次', note: '備註', exp: '原出席意願'
         };
         document.getElementById('previewMappedCols').innerHTML = res.mappedColumns.map(c =>
           `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold">${escapeHtml(c.csvHeader)} → ${fieldLabels[c.targetField] || c.targetField}</span>`
